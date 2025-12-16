@@ -1,0 +1,45 @@
+const User = require('../models/User');
+
+class UserRepository {
+  async create(userData) {
+    const user = new User(userData);
+    return await user.save();
+  }
+
+  async findByEmail(email) {
+    return await User.findOne({ email }).select('+password');
+  }
+
+  async findById(id) {
+    return await User.findById(id);
+  }
+
+  async updateById(id, updateData) {
+    return await User.findByIdAndUpdate(id, updateData, {
+      new: true,
+      runValidators: true
+    });
+  }
+
+  async updateLanguagePreferences(userId, languagePreferences) {
+    return await User.findByIdAndUpdate(
+      userId,
+      { languagePreferences },
+      { new: true }
+    );
+  }
+
+  async updateLastLogin(userId) {
+    return await User.findByIdAndUpdate(
+      userId,
+      { lastLogin: Date.now() },
+      { new: true }
+    );
+  }
+
+  async deleteById(id) {
+    return await User.findByIdAndDelete(id);
+  }
+}
+
+module.exports = new UserRepository();
